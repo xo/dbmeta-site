@@ -11,6 +11,7 @@ export const groups: [string, string][] = [
   ["Get started", "start"],
   ["Concepts", "concepts"],
   ["Guides", "guides"],
+  ["Databases", "databases"],
   ["Reference", "reference"],
   ["Project", "project"],
 ];

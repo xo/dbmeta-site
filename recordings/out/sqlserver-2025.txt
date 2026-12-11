@@ -1,0 +1,26 @@
+Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9, Enterprise Developer Edition (64-bit)
+
+tables
+  author       table  comment=NULL
+  book         table  comment=Books for sale
+  recent_book  view   comment=NULL
+
+columns of book
+  id         int            nullable=false pk=true  default=NULL
+  author_id  int            nullable=false pk=false default=NULL
+  title      nvarchar(200)  nullable=false pk=false default=NULL
+  isbn       nvarchar(20)   nullable=true  pk=false default=NULL
+  price      decimal(8,2)   nullable=true  pk=false default=((9.99))
+
+indexes of book
+  book_author                  unique=false type=nonclustered
+  PK__book__3213E83FB33178AD   unique=true  type=clustered
+
+constraints of book
+  CK__book__price__33F4B129    check        definition=([price]>=(0))
+  DF__book__price__33008CF0    default      definition=((9.99))
+  FK__book__author_id__320C68B7 foreign key  definition=NULL
+  PK__book__3213E83FB33178AD   primary key  definition=NULL
+
+views
+  recent_book  definition=CREATE VIEW shop.recent_book AS SELECT TOP 10 id, title FROM shop.book ORDER BY id DESC

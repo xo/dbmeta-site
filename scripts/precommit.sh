@@ -20,7 +20,7 @@ step() {
 
 gofmt_clean() {
   local files
-  files=$(gofmt -l cmd internal examples)
+  files=$(gofmt -l cmd internal examples recordings)
   if [ -n "$files" ]; then
     echo "gofmt would change:"
     echo "$files"

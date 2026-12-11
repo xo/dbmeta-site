@@ -53,3 +53,25 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # Tells Bing and the other search engines of IndexNow about the pages. It
+  # never fails the publish, because the site is already live. See D8.
+  indexnow:
+    if: vars.PAGES_ENABLED == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --silent run build
+        env:
+          SITE_URL: https://dbmeta.xoxo.sh
+      - run: node scripts/indexnow.mjs
+        env:
+          SITE_URL: https://dbmeta.xoxo.sh

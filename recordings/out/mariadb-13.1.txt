@@ -1,0 +1,25 @@
+MariaDB 13.1.2-MariaDB-ubu2604
+
+tables
+  author       table  comment=NULL
+  book         table  comment=Books for sale
+  recent_book  view   comment=NULL
+
+columns of book
+  id         int(11)        nullable=false pk=true  default=NULL
+  author_id  int(11)        nullable=false pk=false default=NULL
+  title      varchar(200)   nullable=false pk=false default=NULL
+  isbn       varchar(20)    nullable=true  pk=false default=NULL
+  price      decimal(8,2)   nullable=true  pk=false default=9.99
+
+indexes of book
+  book_author                  unique=false type=BTREE
+  PRIMARY                      unique=true  type=BTREE
+
+constraints of book
+  book_author_fk               foreign key  definition=NULL
+  price                        check        definition=`price` >= 0
+  PRIMARY                      primary key  definition=NULL
+
+views
+  recent_book  definition=select `shop`.`book`.`id` AS `id`,`shop`.`book`.`title` AS `title` from `shop`.`book` order by `shop`.`book`.`id` desc limit 10

@@ -24,3 +24,6 @@ wrong.
 | [D5](D005-the-site-is-made-to-be-found-by-people-and-by-agents.md)         | The site is made to be found by people and by agents         | Proposed |
 | [D6](D006-the-catalog-is-made-from-dbmeta-itself.md)                       | The catalog is made from dbmeta itself                       | Proposed |
 | [D7](D007-the-site-is-at-https-dbmeta-xoxo-sh.md)                          | The site is at https://dbmeta.xoxo.sh                        | Decided  |
+| [D8](D008-indexnow-sends-the-pages-after-each-publish.md)                  | IndexNow sends the pages after each publish                  | Proposed |
+| [D9](D009-a-recording-of-a-real-server-is-committed-and-dated.md)          | A recording of a real server is committed and dated          | Proposed |
+| [D10](D010-the-mark-is-a-drum-read-through-a-lens.md)                      | The mark is a drum read through a lens                       | Proposed |

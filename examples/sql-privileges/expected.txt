@@ -1,0 +1,47 @@
+-- PostgreSQL 19, parameters [false shop shop orders orders]
+SELECT n.nspname AS "schema"
+, c.relname AS "name"
+, CASE c.relkind WHEN 'r' THEN 'table' WHEN 'p' THEN 'partitioned table' WHEN 'v' THEN 'view' WHEN 'm' THEN 'materialized view' WHEN 'S' THEN 'sequence' WHEN 'f' THEN 'foreign table' ELSE c.relkind::text END AS "type"
+, pg_catalog.array_to_string(c.relacl, E'\n') AS "access"
+, COALESCE((SELECT pg_catalog.string_agg(a.attname || ':' || pg_catalog.array_to_string(a.attacl, ','), E'\n' ORDER BY a.attnum) FROM pg_catalog.pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND a.attacl IS NOT NULL), '') AS "column_access"
+, COALESCE((SELECT pg_catalog.string_agg(p.polname, ', ' ORDER BY p.polname) FROM pg_catalog.pg_policy p WHERE p.polrelid = c.oid), '') AS "policies"
+, pg_catalog.pg_table_is_visible(c.oid) AS "visible"
+FROM pg_catalog.pg_class c
+JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+WHERE c.relkind IN ('r', 'p', 'v', 'm', 'S', 'f')
+AND ($1 OR (n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'))
+AND ($2 = '' OR n.nspname LIKE $3)
+AND ($4 = '' OR c.relname LIKE $5)
+ORDER BY 1, 2
+
+-- MySQL 9.5, parameters [false shop shop orders orders]
+SELECT p.table_schema AS "schema"
+, p.table_name AS "name"
+, 'table' AS "type"
+, CONCAT(p.grantee, '=', p.privilege_type) AS "access"
+, NULL AS "column_access"
+, NULL AS "policies"
+FROM information_schema.TABLE_PRIVILEGES p
+WHERE (? OR p.table_schema NOT IN ('mysql', 'information_schema', 'performance_schema', 'sys'))
+AND (? = '' OR p.table_schema LIKE ?)
+AND (? = '' OR p.table_name LIKE ?)
+ORDER BY 1, 2
+
+-- SQL Server 2025, parameters [false shop shop orders orders]
+SELECT s.name AS "schema"
+, o.name AS "name"
+, LOWER(o.type_desc) AS "type"
+, CAST(g.name AS nvarchar(256)) COLLATE DATABASE_DEFAULT + '=' + CAST(dp.permission_name AS nvarchar(256)) COLLATE DATABASE_DEFAULT + ' (' + CAST(dp.state_desc AS nvarchar(64)) COLLATE DATABASE_DEFAULT + ')' AS "access"
+, CASE WHEN dp.minor_id > 0 THEN c.name ELSE NULL END AS "column_access"
+, NULL AS "policies"
+FROM sys.database_permissions dp
+JOIN sys.objects o ON o.object_id = dp.major_id
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+JOIN sys.database_principals g ON g.principal_id = dp.grantee_principal_id
+LEFT JOIN sys.columns c ON c.object_id = dp.major_id AND c.column_id = dp.minor_id
+WHERE dp.class = 1
+AND (@p1 = 1 OR s.name NOT IN ('sys', 'INFORMATION_SCHEMA', 'guest', 'db_owner', 'db_accessadmin', 'db_securityadmin', 'db_ddladmin', 'db_backupoperator', 'db_datareader', 'db_datawriter', 'db_denydatareader', 'db_denydatawriter'))
+AND (@p2 = '' OR s.name LIKE @p3)
+AND (@p4 = '' OR o.name LIKE @p5)
+ORDER BY 1, 2
+

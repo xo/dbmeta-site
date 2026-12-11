@@ -73,6 +73,13 @@ if (/^Disallow:\s*\/\s*$/m.test(robots)) problems.push("robots.txt blocks the wh
 if (!robots.includes(`Sitemap: ${site}/sitemap-index.xml`))
   problems.push("robots.txt names no sitemap");
 
+// IndexNow needs a key file at the root whose name is the key and whose body
+// is the key. See D8.
+const keys = (await readdir(dist)).filter((n) => /^[0-9a-f]{32}\.txt$/.test(n));
+if (keys.length !== 1) problems.push(`dist holds ${keys.length} IndexNow key files, want 1`);
+else if ((await readFile(join(dist, keys[0]), "utf8")).trim() !== keys[0].slice(0, -4))
+  problems.push(`the IndexNow key file ${keys[0]} does not hold its own name`);
+
 if (problems.length > 0) {
   console.error("the built site fails the discovery check:\n" + problems.join("\n"));
   process.exit(1);

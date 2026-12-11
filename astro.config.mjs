@@ -43,6 +43,7 @@ export default defineConfig({
         { label: "Get started", items: [{ autogenerate: { directory: "start" } }] },
         { label: "Concepts", items: [{ autogenerate: { directory: "concepts" } }] },
         { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },
+        { label: "Databases", items: [{ autogenerate: { directory: "databases" } }] },
         { label: "Reference", items: [{ autogenerate: { directory: "reference" } }] },
         { label: "Project", items: [{ autogenerate: { directory: "project" } }] },
       ],

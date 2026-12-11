@@ -11,12 +11,18 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <rect width="1200" height="630" fill="#0b1f1e"/>
   <rect x="0" y="0" width="1200" height="10" fill="#2dd4bf"/>
   <g transform="translate(80 90) scale(1.9)">
-    <rect width="64" height="64" rx="12" fill="#0f766e"/>
-    <rect x="10" y="12" width="44" height="11" rx="3" fill="#5eead4"/>
-    <g fill="none" stroke="#e6fffa" stroke-width="3" stroke-linecap="round">
-      <path d="M12 33h40M12 43h40M12 53h40"/>
-      <path d="M26 24v31M40 24v31" opacity=".55"/>
-    </g>
+  <rect width="64" height="64" rx="14" fill="#0f766e"/>
+  <!-- A database drum, read through a lens. -->
+  <g fill="none" stroke="#e6fffa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="29" cy="16" rx="15" ry="5.5" fill="#5eead4" stroke="#5eead4"/>
+    <path d="M14 16v22c0 3 6.7 5.5 15 5.5M44 16v10"/>
+    <path d="M14 27c0 3 6.7 5.5 15 5.5 3.600 0 6.900-.5 9.500-1.300" opacity=".6"/>
+  </g>
+  <g fill="none" stroke="#e6fffa" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="42" cy="40" r="9" fill="#0f766e"/>
+    <path d="M48.700 46.700L55 53"/>
+  </g>
+  <path d="M37.500 40h9M42 35.500v9" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
   </g>
   <text x="230" y="185" font-family="DejaVu Sans, Arial, sans-serif" font-size="96" font-weight="700" fill="#e6fffa">dbmeta</text>
   <text x="80" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Database metadata for Go</text>

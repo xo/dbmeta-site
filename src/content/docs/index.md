@@ -98,6 +98,9 @@ Every program on this site is in the [repository of the site](https://github.com
 - [Find the indexes and constraints of a table](/guides/indexes-and-constraints-in-go/)
 - [Find foreign keys that have no index](/guides/foreign-keys-without-an-index/)
 - [See the SQL that dbmeta runs](/guides/see-the-sql/)
+- The SQL of [constraints](/guides/constraints/), [privileges](/guides/privileges/), [sequences](/guides/sequences/), [views](/guides/views/) and [functions](/guides/functions/) in three databases
+- Real output from [PostgreSQL, MariaDB and SQL Server](/guides/output-from-real-servers/)
+- One page for each database: [PostgreSQL](/databases/postgresql/), [MariaDB](/databases/mariadb/), [MySQL](/databases/mysql/), [SQLite](/databases/sqlite/), [DuckDB](/databases/duckdb/) and [SQL Server](/databases/sql-server/)
 - [The 80 kinds of object](/reference/object-kinds/) and [the 49 databases](/reference/databases/)
 
 ## For coding agents

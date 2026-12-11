@@ -4,39 +4,23 @@ Work that is known and not done. Each item has a `W` number. An identifier is
 never reused and never renumbered. When an item is done, delete it and record
 anything decided in `docs/decisions/`.
 
-## W1. Guides that show the SQL of several databases
+## W7. Links to the site from the other repositories
 
-For each of constraints, privileges, sequences, views and functions, write a
-guide that shows the Go call and the SQL that dbmeta runs on PostgreSQL, MySQL
-and SQL Server, from `Query.Build`. People search for the SQL, so these pages
-are the way in. Source: the advice in [DISCOVERY.md](DISCOVERY.md).
+Search engines trust GitHub, so links from the other repositories are the
+strongest step for a new domain. They are in repositories that this one cannot
+change. A maintainer sets the website field of `xo/dbmeta`, puts the address in
+the package comment of `dbmeta` for pkg.go.dev, and links from the READMEs of
+`xo/usql` and `xo/dbtpl`. See steps 1 to 3 in [DISCOVERY.md](DISCOVERY.md).
 
-## W2. IndexNow
+## W8. Search Console and Bing Webmaster Tools
 
-Generate a key, serve it at the root, and send a request after each publish.
-It needs a decision about who holds the key and which job sends the request.
+A person with access to the DNS of `xoxo.sh` verifies the domain in Google
+Search Console and in Bing Webmaster Tools, and submits `sitemap-index.xml`.
+IndexNow reaches Bing and not Google. See steps 5 and 6 in
+[DISCOVERY.md](DISCOVERY.md).
 
-## W3. A recording of a real server
+## W9. Pages for the databases that are in progress
 
-Every output on the site is from SQLite, because it needs no server and runs in
-CI. A page that shows the output of PostgreSQL, MariaDB or SQL Server, taken with
-`dbrun` of dbmeta, can show the richer answers. The output cannot be checked
-in CI, so a page must say which release it was taken from, and how to repeat it.
-
-## W4. A logo
-
-dbmeta has no logo. The mark in `src/assets/logo.svg` and the image in
-`public/og.png` stand in for one. Replace both when the maintainers have one,
-and run `node scripts/og.mjs`.
-
-## W5. A page for each database
-
-The faq and the databases reference name the databases. Write a page for each
-of the six that dbmeta calls complete. Each page says which permission a user
-needs to read the catalog, and how the releases differ. Such a page matches the
-searches of people who use one database.
-
-## W6. Publish the site
-
-Another session sets up the hosting. When it is ready, set `SITE_URL` if the
-address differs, and follow [DISCOVERY.md](DISCOVERY.md).
+The database pages cover the six that dbmeta calls complete. Oracle has the
+most queries of the rest, and CockroachDB shares the model of PostgreSQL. Write
+a page for each when its status becomes Complete.

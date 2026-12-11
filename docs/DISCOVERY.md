@@ -25,6 +25,7 @@ These are done, and the build checks them with `scripts/check-seo.mjs`.
 | `llms.txt` and `llms-full.txt`                                  | `src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts`                                                                          |
 | A catalog as JSON                                               | `public/api/catalog.json`, made by `cmd/catalog`                                                                               |
 | Search in the browser                                           | Pagefind, which Starlight builds                                                                                               |
+| IndexNow                                                        | `public/<key>.txt`, `scripts/indexnow.mjs` and the job `indexnow` of the workflow. See D8                                      |
 | The SQL on the pages                                            | people search for the SQL, and then find the library                                                                           |
 
 ## The content that is found
@@ -34,7 +35,7 @@ developer asks: list tables in Go, get the columns of a table in Go, find
 foreign keys that have no index. Each opens with the answer, then the code,
 then real output. The kinds of object that have the most queries on the web
 come next: constraints, privileges, sequences, views and functions. Each can
-get a guide that shows the SQL of several databases side by side. See W1.
+has a guide that shows the SQL of three databases side by side. A page for each of the six databases that dbmeta calls complete matches the searches of people who use one database.
 
 ## Steps for the maintainers
 
@@ -55,7 +56,7 @@ the infrastructure.
 6. Hosting: verify the site in Bing Webmaster Tools. Bing also feeds
    DuckDuckGo and several AI search products. Import it from Search Console.
 7. Hosting: IndexNow tells Bing and others about a change at once. It needs a
-   key file at the root and a request after each publish. See W2. It does not
+   key file at the root and a request after each publish. The workflow does it, and D8 says how. It does not
    reach Google.
 8. Ask for a place in awesome-go and in the lists of database tools, when the
    site has been up for some weeks. Follow the rules of each list.

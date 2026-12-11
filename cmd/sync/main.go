@@ -148,8 +148,11 @@ func include(arg string) (string, error) {
 		text = strings.Join(body, "\n")
 	}
 	lang := "go"
-	if filepath.Ext(file) == ".sql" {
+	switch filepath.Ext(file) {
+	case ".sql":
 		lang = "sql"
+	case ".txt":
+		lang = "text"
 	}
 	return fence(lang, strings.TrimRight(text, "\n")), nil
 }
