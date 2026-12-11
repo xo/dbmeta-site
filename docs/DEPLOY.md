@@ -1,9 +1,8 @@
 # Deploy
 
 The site is the folder `dist/` that `pnpm run build` makes. It is plain files,
-and any static host serves it. Another session sets up the hosting at
-`dbmeta.xoxo.sh`, so this document says what the build needs and what the host
-must do. It does not say how the host works.
+and any static host serves it. GitHub Pages hosts it at `dbmeta.xoxo.sh`. This document says what the build
+needs and what the host must do.
 
 ## The build
 
@@ -36,8 +35,10 @@ module cache is full.
 
 [DISCOVERY.md](DISCOVERY.md) lists the steps after the first publish.
 
-## CI
+## GitHub Pages
 
 `.github/workflows/site.yml` runs `scripts/precommit.sh` for every push and
-pull request. It does not publish. Publishing is the host's work, and it can
-take the `dist` folder of the workflow artifact.
+pull request. On `main`, it then publishes `dist/` to GitHub Pages, when the
+variable `PAGES_ENABLED` of the repository is `true`. The Pages setting of the
+repository must use "GitHub Actions" as its source. `public/CNAME` holds
+`dbmeta.xoxo.sh`, the custom domain.
