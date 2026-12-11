@@ -1,0 +1,82 @@
+---
+// Starlight's head, with what search engines and agents read: the link to the
+// Markdown twin of the page, the image of a link preview, and structured data
+// in JSON-LD. See docs/DISCOVERY.md.
+import Default from "@astrojs/starlight/components/Head.astro";
+
+const route = Astro.locals.starlightRoute;
+const entry = route.entry;
+const site = Astro.site ?? new URL("https://dbmeta.xoxo.sh");
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+const url = new URL(path === "" ? "/" : path + "/", site).href;
+const image = new URL("/og.png", site).href;
+const isHome = entry.id === "index";
+
+const crumbs = [{ name: "dbmeta", url: new URL("/", site).href }];
+const parts = entry.id === "index" ? [] : entry.id.split("/");
+if (parts.length > 1) {
+  crumbs.push({ name: parts[0][0].toUpperCase() + parts[0].slice(1), url: "" });
+}
+if (!isHome) crumbs.push({ name: entry.data.title, url });
+
+const software = {
+  "@type": "SoftwareSourceCode",
+  name: "dbmeta",
+  description:
+    "A Go library that reads database metadata, such as tables, columns, indexes and constraints, for 49 databases with one API.",
+  codeRepository: "https://github.com/xo/dbmeta",
+  programmingLanguage: "Go",
+  license: "https://opensource.org/license/mit",
+  url: new URL("/", site).href,
+  runtimePlatform: "Go",
+};
+
+const graph: Record<string, unknown>[] = [];
+if (isHome) {
+  graph.push({ ...software, "@context": undefined });
+} else {
+  graph.push({
+    "@type": "TechArticle",
+    headline: entry.data.title,
+    description: entry.data.description,
+    url,
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", name: "dbmeta", url: new URL("/", site).href },
+    about: {
+      "@type": "SoftwareSourceCode",
+      name: "dbmeta",
+      codeRepository: software.codeRepository,
+    },
+  });
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs
+      .filter((c) => c.url !== "")
+      .map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
+  });
+}
+if (isHome) {
+  graph.push({
+    "@type": "WebSite",
+    name: "dbmeta",
+    url: new URL("/", site).href,
+    description: software.description,
+  });
+}
+const jsonld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+---
+
+<Default>
+  <slot />
+</Default>
+<link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="dbmeta: database metadata for Go" />
+<meta property="og:site_name" content="dbmeta" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
+<script type="application/ld+json" set:html={jsonld} />

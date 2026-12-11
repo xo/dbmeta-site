@@ -1,0 +1,73 @@
+/* The colors and the type of the site. The project has no logo yet, so the
+   accent is the teal of the mark in src/assets/logo.svg. The fonts are files
+   of this site, from npm packages, and the pages load nothing from another
+   host (D4). */
+@import "@fontsource-variable/source-sans-3";
+@import "@fontsource/noto-mono";
+
+:root {
+  --sl-font: "Source Sans 3 Variable", system-ui, sans-serif;
+  --sl-font-mono: "Noto Mono", ui-monospace, monospace;
+  --sl-content-width: 50rem;
+  --sl-color-accent-low: #0b3b37;
+  --sl-color-accent: #2dd4bf;
+  --sl-color-accent-high: #b4f3ea;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #cdf3ee;
+  --sl-color-accent: #0f766e;
+  --sl-color-accent-high: #0a4a45;
+}
+
+/* A line of output is a different thing from a line of code, so a block of
+   text gets a quiet left rule. */
+.expressive-code .frame.is-terminal,
+.expressive-code pre[data-language="text"] {
+  border-inline-start: 3px solid var(--sl-color-accent);
+}
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+}
+
+.sl-markdown-content th,
+.sl-markdown-content td {
+  vertical-align: top;
+}
+
+/* The numbers of the home page. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.facts strong {
+  display: block;
+  font-size: var(--sl-text-3xl);
+  line-height: 1.1;
+  color: var(--sl-color-accent);
+}
+
+.facts span {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.hero .hero-logo {
+  width: 7rem;
+  height: 7rem;
+}

@@ -1,0 +1,7 @@
+tables:
+  author
+  book
+  review
+names that start with re:
+  recent_book view
+  review table

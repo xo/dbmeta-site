@@ -1,0 +1,3 @@
+postgres   schema="sales" name="order%"
+oracle     schema="SALES" name="ORDER%"
+sqlserver  schema="Sales" name="Order%"

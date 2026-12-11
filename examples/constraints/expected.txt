@@ -1,0 +1,4 @@
+fk_review_0  foreign key  FOREIGN KEY (book_id) REFERENCES book(id)
+pk_review    primary key  PRIMARY KEY (id)
+
+review.book_id -> book.id

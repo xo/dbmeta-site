@@ -1,0 +1,58 @@
+-- PostgreSQL 9.6, parameters [public public book book  ]
+SELECT current_database() AS "catalog"
+, n.nspname AS "schema"
+, c.relname AS "table"
+, a.attname AS "name"
+, a.attnum AS "ordinal"
+, pg_catalog.format_type(a.atttypid, a.atttypmod) AS "data_type"
+, NOT a.attnotnull AS "nullable"
+, pg_catalog.pg_get_expr(d.adbin, d.adrelid, true) AS "default"
+, COALESCE(a.attnum = ANY(pk.indkey), FALSE) AS "primary_key"
+, NULL AS "identity"
+, NULL AS "generated"
+, pg_catalog.col_description(c.oid, a.attnum) AS "comment"
+, co.collname AS "collation"
+, CASE a.attstorage WHEN 'p' THEN 'plain' WHEN 'm' THEN 'main' WHEN 'e' THEN 'external' WHEN 'x' THEN 'extended' ELSE a.attstorage::text END AS "storage"
+, NULL AS "compression"
+, NULLIF(a.attstattarget, -1)::integer AS "stats_target"
+FROM pg_catalog.pg_attribute a
+JOIN pg_catalog.pg_class c ON c.oid = a.attrelid
+JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+LEFT JOIN pg_catalog.pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+LEFT JOIN pg_catalog.pg_index pk ON pk.indrelid = a.attrelid AND pk.indisprimary
+LEFT JOIN pg_catalog.pg_collation co ON co.oid = a.attcollation
+WHERE a.attnum > 0 AND NOT a.attisdropped
+AND ($1 = '' OR n.nspname LIKE $2)
+AND ($3 = '' OR c.relname LIKE $4)
+AND ($5 = '' OR a.attname LIKE $6)
+ORDER BY 2, 3, 5
+
+-- PostgreSQL 19, parameters [public public book book  ]
+SELECT current_database() AS "catalog"
+, n.nspname AS "schema"
+, c.relname AS "table"
+, a.attname AS "name"
+, a.attnum AS "ordinal"
+, pg_catalog.format_type(a.atttypid, a.atttypmod) AS "data_type"
+, NOT a.attnotnull AS "nullable"
+, pg_catalog.pg_get_expr(d.adbin, d.adrelid, true) AS "default"
+, COALESCE(a.attnum = ANY(pk.indkey), FALSE) AS "primary_key"
+, a.attidentity AS "identity"
+, a.attgenerated AS "generated"
+, pg_catalog.col_description(c.oid, a.attnum) AS "comment"
+, co.collname AS "collation"
+, CASE a.attstorage WHEN 'p' THEN 'plain' WHEN 'm' THEN 'main' WHEN 'e' THEN 'external' WHEN 'x' THEN 'extended' ELSE a.attstorage::text END AS "storage"
+, CASE a.attcompression WHEN 'p' THEN 'pglz' WHEN 'l' THEN 'lz4' END AS "compression"
+, NULLIF(a.attstattarget, -1)::integer AS "stats_target"
+FROM pg_catalog.pg_attribute a
+JOIN pg_catalog.pg_class c ON c.oid = a.attrelid
+JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+LEFT JOIN pg_catalog.pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+LEFT JOIN pg_catalog.pg_index pk ON pk.indrelid = a.attrelid AND pk.indisprimary
+LEFT JOIN pg_catalog.pg_collation co ON co.oid = a.attcollation
+WHERE a.attnum > 0 AND NOT a.attisdropped
+AND ($1 = '' OR n.nspname LIKE $2)
+AND ($3 = '' OR c.relname LIKE $4)
+AND ($5 = '' OR a.attname LIKE $6)
+ORDER BY 2, 3, 5
+

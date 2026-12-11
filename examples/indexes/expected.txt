@@ -1,0 +1,5 @@
+sqlite_autoindex_author_1 on author: unique=true primary=false
+book_author on book: unique=false primary=false
+
+book.book_author: column 1 is author_id
+author.sqlite_autoindex_author_1: column 1 is name

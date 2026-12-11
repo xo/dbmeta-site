@@ -1,0 +1,6 @@
+postgres   sequences: supported      policies: supported
+           ErrNotSupported: false
+mysql      sequences: not supported  policies: not supported
+           ErrNotSupported: true
+sqlite3    sequences: not supported  policies: not supported
+           ErrNotSupported: true

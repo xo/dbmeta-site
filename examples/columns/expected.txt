@@ -1,0 +1,5 @@
+1 id         INTEGER        NOT NULL  no default
+2 author_id  INTEGER        NOT NULL  no default
+3 title      TEXT           NOT NULL  no default
+4 isbn       TEXT           NULL      no default
+5 price      NUMERIC(8, 2)  NULL      default 9.99
