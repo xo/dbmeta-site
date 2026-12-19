@@ -9,6 +9,7 @@
   --sl-font: "Source Sans 3 Variable", system-ui, sans-serif;
   --sl-font-mono: "Noto Mono", ui-monospace, monospace;
   --sl-content-width: 50rem;
+  --dbmeta-toc-width: 14rem;
   --sl-color-accent-low: #0b3b37;
   --sl-color-accent: #2dd4bf;
   --sl-color-accent-high: #b4f3ea;
@@ -27,9 +28,13 @@
   border-inline-start: 3px solid var(--sl-color-accent);
 }
 
-.sl-markdown-content table {
-  display: table;
-  width: 100%;
+/* On a phone, a table keeps Starlight's block display, which scrolls inside
+   the table, so that the page does not scroll sideways. */
+@media (min-width: 50rem) {
+  .sl-markdown-content table {
+    display: table;
+    width: 100%;
+  }
 }
 
 .sl-markdown-content th,
@@ -67,7 +72,74 @@
   color: var(--sl-color-gray-3);
 }
 
-.hero .hero-logo {
+/* The mark of the home page stays small, so that on a phone the tagline and
+   the buttons show without a scroll. */
+.hero .hero-logo,
+.hero > img {
   width: 7rem;
-  height: 7rem;
+  height: auto;
+  max-width: 100%;
+}
+
+/* A plain pre, such as a usage block, is not a code block of Expressive Code.
+   A long line scrolls inside the block, so that the page does not scroll
+   sideways on a phone. */
+.sl-markdown-content pre {
+  overflow-x: auto;
+}
+
+/* On a wider screen, the mark stays above the text, in one column, and lines
+   up with the text at the left. */
+@media (min-width: 50rem) {
+  .hero {
+    grid-template-columns: 100%;
+    gap: 1.5rem;
+    padding-block: 2rem 1.5rem;
+  }
+
+  .hero > img {
+    order: 0;
+    width: 7rem;
+    margin-inline: 0 auto;
+  }
+}
+
+/* The columns of a page. The table of contents at the right is
+   --dbmeta-toc-width wide, where Starlight takes half of the free width, and
+   the content is in the middle of the space between the two sidebars. The
+   home page has no table of contents. It keeps the same columns and leaves the
+   place of the table empty, so that the content and the search box do not move
+   between pages. --__toc-width and --__main-column-fr are variables of the
+   header of Starlight, which places the search box at the left edge of the
+   content with them. */
+@media (min-width: 50rem) {
+  :root:not([data-has-toc]) {
+    --__toc-width: initial;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--dbmeta-toc-width);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: calc(var(--dbmeta-toc-width) - 2 * var(--sl-sidebar-pad-x));
+    max-width: none;
+  }
+
+  :root[data-has-sidebar] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--dbmeta-toc-width));
+  }
+
+  .header {
+    --__main-column-fr: calc(
+      (
+          100% + var(--__sidebar-pad, 0rem) - var(--dbmeta-toc-width) -
+            var(--sl-content-inline-start, 0rem) - var(--sl-content-width)
+        ) /
+        2
+    );
+  }
 }

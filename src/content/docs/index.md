@@ -1,7 +1,6 @@
 ---
 title: Database schema introspection for Go
 description: dbmeta reads database metadata in Go, such as tables, columns, indexes and constraints, for 49 databases with one API and no dependencies.
-template: splash
 tableOfContents: false
 hero:
   tagline: Read the tables, columns, indexes and constraints of any database from Go, with one API. 49 databases. No dependencies. Read only.
