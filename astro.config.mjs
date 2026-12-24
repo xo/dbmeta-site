@@ -20,7 +20,6 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg", alt: "" },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/dbmeta" }],
-      editLink: { baseUrl: "https://github.com/xo/dbmeta-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
       // The Go code and the other code blocks take the same theme, so that
       // every code block looks the same.
