@@ -1,6 +1,6 @@
 # D9. A recording of a real server is committed and dated
 
-Status: Proposed.
+Status: Decided.
 
 The maintainer asked on 2026-12-11 for all of the work in the backlog. W3 asked
 for the output of a real server.

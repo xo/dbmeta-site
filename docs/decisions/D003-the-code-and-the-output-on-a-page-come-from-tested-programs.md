@@ -1,6 +1,6 @@
 # D3. The code and the output on a page come from tested programs
 
-Status: Proposed.
+Status: Decided.
 
 A Go program on a page is a program of `examples/`, and its output is the
 `expected.txt` of the program. A test runs each program and compares what it

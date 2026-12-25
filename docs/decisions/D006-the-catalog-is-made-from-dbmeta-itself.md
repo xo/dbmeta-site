@@ -1,6 +1,6 @@
 # D6. The catalog is made from dbmeta itself
 
-Status: Proposed.
+Status: Decided.
 
 `/api/catalog.json` and the tables of the reference come from `cmd/catalog`,
 which imports dbmeta at the release of `go.mod` and asks it. A hand written

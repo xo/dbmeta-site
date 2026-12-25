@@ -1,6 +1,6 @@
 # D8. IndexNow sends the pages after each publish
 
-Status: Proposed.
+Status: Decided.
 
 The maintainer asked on 2026-12-11 for all of the work in the backlog. W2 asked
 who holds the key and which job sends the request.

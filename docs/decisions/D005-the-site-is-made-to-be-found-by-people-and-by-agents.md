@@ -1,6 +1,6 @@
 # D5. The site is made to be found by people and by agents
 
-Status: Proposed.
+Status: Decided.
 
 The maintainer asked on 2026-12-11 for a site that is easy to find. Gemini Pro
 and OpenAI Pro gave advice, and they agreed on these points.

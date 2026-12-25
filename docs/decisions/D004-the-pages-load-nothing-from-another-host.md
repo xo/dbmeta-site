@@ -1,6 +1,6 @@
 # D4. The pages load nothing from another host
 
-Status: Proposed.
+Status: Decided.
 
 No font, script, style, image or analytics comes from another host. The fonts
 are npm packages that the build copies. `scripts/check-dist.mjs` checks the

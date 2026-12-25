@@ -1,6 +1,6 @@
 # D10. The mark is a drum read through a lens
 
-Status: Proposed.
+Status: Decided.
 
 The maintainer asked on 2026-12-11 for all of the work in the backlog, and
 dbmeta had no logo. W4 asked for one. The mark is a database drum with a
