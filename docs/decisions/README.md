@@ -27,3 +27,4 @@ wrong.
 | [D8](D008-indexnow-sends-the-pages-after-each-publish.md)                  | IndexNow sends the pages after each publish                  | Proposed |
 | [D9](D009-a-recording-of-a-real-server-is-committed-and-dated.md)          | A recording of a real server is committed and dated          | Proposed |
 | [D10](D010-the-mark-is-a-drum-read-through-a-lens.md)                      | The mark is a drum read through a lens                       | Proposed |
+| [D11](D011-no-page-has-an-edit-page-link.md)                               | No page has an "Edit page" link                              | Decided  |
